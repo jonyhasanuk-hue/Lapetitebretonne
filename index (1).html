@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>La Petite Bretonne – Inventaire & Commandes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --card-hover: #243044;
+      --border: #2a3544;
+      --text: #e8eef5;
+      --text-muted: #8b9bb0;
+      --green: #10b981;
+      --green-dark: #059669;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+      padding-bottom: 90px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 16px 12px;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .btn-commande {
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 24px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-commande:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-commande svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      padding: 0 16px 14px;
+    }
+
+    .search-box {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 14px;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .btn-ruptures {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .btn-ruptures.active {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    .btn-ruptures svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      padding: 0 16px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    .cat-btn:not(.active):hover {
+      background: var(--card-hover);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      padding: 0 16px 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-card .number {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .stat-card .label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .stat-card.en-stock .number { color: var(--green); }
+    .stat-card.ruptures .number { color: var(--red); }
+    .stat-card.produits .number { color: var(--text); }
+
+    .products {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .product-card.out-of-stock {
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .product-info h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .product-info .unit {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-btn {
+      border: none;
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .status-btn.en-stock {
+      background: var(--green);
+      color: white;
+    }
+
+    .status-btn.en-stock.inactive {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-btn.rupture {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-btn.rupture.active {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: var(--red);
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-row label {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .qty-row input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .qty-row input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .qty-row input:focus {
+      border-color: var(--green);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+    }
+
+    .bottom-bar .info {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .bottom-bar .info strong {
+      color: var(--text);
+    }
+
+    .btn-save {
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-save:active {
+      transform: scale(0.97);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 100;
+      pointer-events: none;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">PB</div>
+      <div class="brand-text">
+        <h1>La Petite Bretonne</h1>
+        <p>Inventaire & Commandes</p>
+      </div>
+    </div>
+    <button class="btn-commande" onclick="showToast('Commande préparée ✓')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+      Commande
+    </button>
+  </header>
+
+  <div class="search-row">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input type="text" id="search" placeholder="Chercher un produit..." oninput="filterProducts()" />
+    </div>
+    <button class="btn-ruptures" id="btnRuptures" onclick="toggleRuptures()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      </svg>
+      Ruptures
+    </button>
+  </div>
+
+  <div class="categories" id="categories">
+    <button class="cat-btn active" data-cat="all" onclick="setCategory('all')">Tous</button>
+    <button class="cat-btn" data-cat="epicerie" onclick="setCategory('epicerie')">🌾 Épicerie</button>
+    <button class="cat-btn" data-cat="frais" onclick="setCategory('frais')">🧀 Frais</button>
+    <button class="cat-btn" data-cat="fruits" onclick="setCategory('fruits')">🍎 Fruits & Glaces</button>
+    <button class="cat-btn" data-cat="boissons" onclick="setCategory('boissons')">🍺 Boissons</button>
+    <button class="cat-btn" data-cat="hygiene" onclick="setCategory('hygiene')">🧼 Hygiène</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card produits">
+      <div class="number" id="statProduits">0</div>
+      <div class="label">Produits</div>
+    </div>
+    <div class="stat-card en-stock">
+      <div class="number" id="statEnStock">0</div>
+      <div class="label">En stock</div>
+    </div>
+    <div class="stat-card ruptures">
+      <div class="number" id="statRuptures">0</div>
+      <div class="label">Ruptures</div>
+    </div>
+  </div>
+
+  <div class="products" id="productList"></div>
+
+  <div class="bottom-bar">
+    <div class="info">
+      <strong id="orderCount">0</strong> produit(s) à commander
+    </div>
+    <button class="btn-save" onclick="saveOrder()">Enregistrer</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Every product listed individually (no grouped rows)
+    let products = [
+      // ========== 1. FARINES, ÉPICERIE & PRODUITS SECS ==========
+      { id: 1,  name: "Farine de sarrasin (BIO)", unit: "Sac (kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 2,  name: "Farine de froment (BIO)", unit: "Sac (kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 3,  name: "Sel de Guérande", unit: "Pot / Sac", category: "epicerie", inStock: true, qty: "" },
+      { id: 4,  name: "Huile de cuisson", unit: "Bidon (L)", category: "epicerie", inStock: true, qty: "" },
+      { id: 5,  name: "Huile d'olive", unit: "Bouteille", category: "epicerie", inStock: true, qty: "" },
+      { id: 6,  name: "Huile de tournesol", unit: "Bidon (L) / Bouteille", category: "epicerie", inStock: true, qty: "" },
+      { id: 7,  name: "Vinaigre blanc", unit: "Bouteille", category: "epicerie", inStock: true, qty: "" },
+      { id: 8,  name: "Vinaigre rouge", unit: "Bouteille", category: "epicerie", inStock: true, qty: "" },
+      { id: 9,  name: "Vinaigre de cidre", unit: "Bouteille", category: "epicerie", inStock: true, qty: "" },
+      { id: 10, name: "Vinaigre de basilic", unit: "Bouteille", category: "epicerie", inStock: true, qty: "" },
+      { id: 11, name: "Poivre", unit: "Pot / Sachet", category: "epicerie", inStock: true, qty: "" },
+      { id: 12, name: "Moutarde", unit: "Pot", category: "epicerie", inStock: true, qty: "" },
+      { id: 13, name: "Oignons", unit: "Filet (kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 14, name: "Pommes de terre", unit: "Sac (kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 15, name: "Ciboulette", unit: "Botte", category: "epicerie", inStock: true, qty: "" },
+      { id: 16, name: "Confiture Framboise", unit: "Pot (g / kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 17, name: "Confiture Fraise", unit: "Pot (g / kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 18, name: "Confiture Myrtille", unit: "Pot (g / kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 19, name: "Confiture Abricot", unit: "Pot (g / kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 20, name: "Miel", unit: "Pot (kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 21, name: "Chocolat", unit: "Seau / Pot", category: "epicerie", inStock: true, qty: "" },
+      { id: 22, name: "Nutella", unit: "Seau / Pot", category: "epicerie", inStock: true, qty: "" },
+      { id: 23, name: "Sirop d'érable", unit: "Bouteille", category: "epicerie", inStock: true, qty: "" },
+      { id: 24, name: "Compote de pommes", unit: "Boîte / Pot", category: "epicerie", inStock: true, qty: "" },
+      { id: 25, name: "Crème de marrons", unit: "Boîte / Pot", category: "epicerie", inStock: true, qty: "" },
+      { id: 26, name: "Caramel au beurre salé", unit: "Pot (kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 27, name: "Confiture de lait", unit: "Pot (kg)", category: "epicerie", inStock: true, qty: "" },
+      { id: 28, name: "Noix", unit: "Sachet (g)", category: "epicerie", inStock: true, qty: "" },
+      { id: 29, name: "Amandes", unit: "Sachet (g)", category: "epicerie", inStock: true, qty: "" },
+      { id: 30, name: "Thon en boîte", unit: "Boîte", category: "epicerie", inStock: true, qty: "" },
+      { id: 31, name: "Sardines", unit: "Boîte", category: "epicerie", inStock: true, qty: "" },
+      { id: 32, name: "Olives noires", unit: "Bocal", category: "epicerie", inStock: true, qty: "" },
+      { id: 33, name: "Cognac", unit: "Bouteille (70 cl)", category: "epicerie", inStock: true, qty: "" },
+      { id: 34, name: "Cointreau", unit: "Bouteille (70 cl)", category: "epicerie", inStock: true, qty: "" },
+      { id: 35, name: "Rhum", unit: "Bouteille (70 cl)", category: "epicerie", inStock: true, qty: "" },
+      { id: 36, name: "Whisky", unit: "Bouteille (70 cl)", category: "epicerie", inStock: true, qty: "" },
+      { id: 37, name: "Calvados", unit: "Bouteille (70 cl)", category: "epicerie", inStock: true, qty: "" },
+      { id: 38, name: "Grand Marnier", unit: "Bouteille (70 cl)", category: "epicerie", inStock: true, qty: "" },
+
+      // ========== 2. PRODUITS FRAIS, CRÉMERIE & VIANDES ==========
+      { id: 39, name: "Beurre doux", unit: "Plaquette (g / kg)", category: "frais", inStock: true, qty: "" },
+      { id: 40, name: "Beurre demi-sel", unit: "Plaquette (g / kg)", category: "frais", inStock: true, qty: "" },
+      { id: 41, name: "Œufs plein air", unit: "Plateau (unités)", category: "frais", inStock: true, qty: "" },
+      { id: 42, name: "Œufs BIO", unit: "Plateau (unités)", category: "frais", inStock: true, qty: "" },
+      { id: 43, name: "Lait", unit: "Brique / Bidon (L)", category: "frais", inStock: true, qty: "" },
+      { id: 44, name: "Emmental râpé", unit: "Sachet (kg)", category: "frais", inStock: true, qty: "" },
+      { id: 45, name: "Fromage de chèvre (Bûche)", unit: "Unité", category: "frais", inStock: true, qty: "" },
+      { id: 46, name: "Roquefort", unit: "Portions (g)", category: "frais", inStock: true, qty: "" },
+      { id: 47, name: "Mozzarella", unit: "Pain / Pièce", category: "frais", inStock: true, qty: "" },
+      { id: 48, name: "Feta", unit: "Barquette / Pièce", category: "frais", inStock: true, qty: "" },
+      { id: 49, name: "Reblochon", unit: "Barquette / Pièce", category: "frais", inStock: true, qty: "" },
+      { id: 50, name: "Crème fraîche", unit: "Pot (L)", category: "frais", inStock: true, qty: "" },
+      { id: 51, name: "Crème Chantilly", unit: "Bombe", category: "frais", inStock: true, qty: "" },
+      { id: 52, name: "Lait ribot (Breton buttermilk)", unit: "Brique / Bouteille", category: "frais", inStock: true, qty: "" },
+      { id: 53, name: "Jambon blanc", unit: "Barquette (kg)", category: "frais", inStock: true, qty: "" },
+      { id: 54, name: "Jambon cru", unit: "Barquette (kg)", category: "frais", inStock: true, qty: "" },
+      { id: 55, name: "Lardons", unit: "Sachet (kg)", category: "frais", inStock: true, qty: "" },
+      { id: 56, name: "Bacon", unit: "Sachet (kg)", category: "frais", inStock: true, qty: "" },
+      { id: 57, name: "Saucisses", unit: "Paquet / Barquette", category: "frais", inStock: true, qty: "" },
+      { id: 58, name: "Poulet", unit: "Paquet / Barquette", category: "frais", inStock: true, qty: "" },
+      { id: 59, name: "Saumon fumé", unit: "Plaque (g / kg)", category: "frais", inStock: true, qty: "" },
+      { id: 60, name: "Chorizo", unit: "Unité / Barquette", category: "frais", inStock: true, qty: "" },
+
+      // ========== 3. FRUITS, LÉGUMES & GLACES ==========
+      { id: 61, name: "Salade verte", unit: "Pied / Carton", category: "fruits", inStock: true, qty: "" },
+      { id: 62, name: "Tomates fraîches", unit: "Caisse (kg)", category: "fruits", inStock: true, qty: "" },
+      { id: 63, name: "Champignons frais", unit: "Barquette (kg)", category: "fruits", inStock: true, qty: "" },
+      { id: 64, name: "Épinards frais", unit: "Sachet (kg)", category: "fruits", inStock: true, qty: "" },
+      { id: 65, name: "Aubergines", unit: "Caisse (kg)", category: "fruits", inStock: true, qty: "" },
+      { id: 66, name: "Courgettes", unit: "Caisse (kg)", category: "fruits", inStock: true, qty: "" },
+      { id: 67, name: "Ratatouille", unit: "Bac / Boîte (kg)", category: "fruits", inStock: true, qty: "" },
+      { id: 68, name: "Pommes fraîches", unit: "Caisse (kg)", category: "fruits", inStock: true, qty: "" },
+      { id: 69, name: "Citrons jaunes", unit: "Caisse", category: "fruits", inStock: true, qty: "" },
+      { id: 70, name: "Bananes", unit: "Régime", category: "fruits", inStock: true, qty: "" },
+      { id: 71, name: "Poires", unit: "Caisse", category: "fruits", inStock: true, qty: "" },
+      { id: 72, name: "Oranges", unit: "Caisse", category: "fruits", inStock: true, qty: "" },
+      { id: 73, name: "Glace Coco", unit: "Bac (L)", category: "fruits", inStock: true, qty: "" },
+      { id: 74, name: "Glace Vanille", unit: "Bac (L)", category: "fruits", inStock: true, qty: "" },
+      { id: 75, name: "Glace Framboise", unit: "Bac (L)", category: "fruits", inStock: true, qty: "" },
+      { id: 76, name: "Glace Rhum-Raisins", unit: "Bac (L)", category: "fruits", inStock: true, qty: "" },
+      { id: 77, name: "Glace Café", unit: "Bac (L)", category: "fruits", inStock: true, qty: "" },
+      { id: 78, name: "Sorbet Framboise", unit: "Bac (L)", category: "fruits", inStock: true, qty: "" },
+      { id: 79, name: "Sorbet Citron vert", unit: "Bac (L)", category: "fruits", inStock: true, qty: "" },
+
+      // ========== 4. BOISSONS ==========
+      { id: 80, name: "Cidre Sorre Brut (75 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 81, name: "Cidre Sorre Doux (75 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 82, name: "Cidre Val de Rance Brut (75 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 83, name: "Cidre Val de Rance Doux (75 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 84, name: "Poiré Bouché Artisanal (75 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 85, name: "Cidre en fût (Pichet / Bolée)", unit: "Fût (L)", category: "boissons", inStock: true, qty: "" },
+      { id: 86, name: "Le Pétillant Sans Alcool (33 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 87, name: "Cidre BIO Sans Alcool (27 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 88, name: "Bière Bretonne BIO (33 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 89, name: "Bière Bretonne Lancelot (33 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 90, name: "Bière en fût (Pichet)", unit: "Fût (L)", category: "boissons", inStock: true, qty: "" },
+      { id: 91, name: "Bière de Gingembre (33 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 92, name: "Bière 1664 Sans Alcool (33 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 93, name: "Breizh Cola (33 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 94, name: "Breizh Thé (33 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 95, name: "Coca-Cola Normal (25 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 96, name: "Coca-Cola Zéro (25 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 97, name: "Sprite (25 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 98, name: "Jus de Pomme Artisanal (33 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 99, name: "Orangina (25 cl)", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 100, name: "Eau Badoit 33 cl", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 101, name: "Eau Badoit 75 cl", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 102, name: "Eau Evian 33 cl", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 103, name: "Eau Evian 75 cl", unit: "Carton (Bouteilles)", category: "boissons", inStock: true, qty: "" },
+      { id: 104, name: "Vin Blanc (Chardonnay Pays d'Oc IGP)", unit: "Bouteille / BIB", category: "boissons", inStock: true, qty: "" },
+      { id: 105, name: "Vin Rosé (Côtes de Provence - Cabernet)", unit: "Bouteille / BIB", category: "boissons", inStock: true, qty: "" },
+      { id: 106, name: "Vin Rouge (Côtes du Rhône)", unit: "Bouteille / BIB", category: "boissons", inStock: true, qty: "" },
+      { id: 107, name: "Vin Rouge (Bordeaux St Emilion - Laroque Valois 75 cl)", unit: "Bouteille", category: "boissons", inStock: true, qty: "" },
+      { id: 108, name: "Café Espresso", unit: "Paquet (kg) / Grains", category: "boissons", inStock: true, qty: "" },
+      { id: 109, name: "Café Noisette", unit: "Paquet (kg) / Grains", category: "boissons", inStock: true, qty: "" },
+      { id: 110, name: "Café Crème", unit: "Paquet (kg) / Grains", category: "boissons", inStock: true, qty: "" },
+      { id: 111, name: "Chocolat chaud en poudre", unit: "Boîte (kg)", category: "boissons", inStock: true, qty: "" },
+      { id: 112, name: "Thés (Assortiment)", unit: "Boîte (Sachets)", category: "boissons", inStock: true, qty: "" },
+
+      // ========== 5. HYGIÈNE, ENTRETIEN & CONSOMMABLES ==========
+      { id: 113, name: "Papier toilette (WC client)", unit: "Paquet / Rouleaux", category: "hygiene", inStock: true, qty: "" },
+      { id: 114, name: "Papier toilette (personnel)", unit: "Paquet / Rouleaux", category: "hygiene", inStock: true, qty: "" },
+      { id: 115, name: "Essuie-mains papier", unit: "Paquet / Rouleaux", category: "hygiene", inStock: true, qty: "" },
+      { id: 116, name: "Liquide vaisselle cuisine", unit: "Bidon (L)", category: "hygiene", inStock: true, qty: "" },
+      { id: 117, name: "Produit lave-vaisselle machine", unit: "Bidon (L) / Pot", category: "hygiene", inStock: true, qty: "" },
+      { id: 118, name: "Liquide de rinçage lave-vaisselle", unit: "Bidon (L)", category: "hygiene", inStock: true, qty: "" },
+      { id: 119, name: "Eau de Javel", unit: "Bidon (L) / Bouteille", category: "hygiene", inStock: true, qty: "" },
+      { id: 120, name: "Serviettes en tissu rouge clients", unit: "Paquet / Lot", category: "hygiene", inStock: true, qty: "" },
+      { id: 121, name: "Gants jetables", unit: "Boîte / Paquet", category: "hygiene", inStock: true, qty: "" },
+      { id: 122, name: "Gants de manutention", unit: "Boîte / Paquet", category: "hygiene", inStock: true, qty: "" },
+      { id: 123, name: "Charlottes cuisine", unit: "Boîte / Paquet", category: "hygiene", inStock: true, qty: "" },
+      { id: 124, name: "Casquettes cuisine", unit: "Boîte / Paquet", category: "hygiene", inStock: true, qty: "" },
+      { id: 125, name: "Serviettes en papier clients", unit: "Paquet / Lot", category: "hygiene", inStock: true, qty: "" },
+      { id: 126, name: "Sacs poubelle", unit: "Rouleau", category: "hygiene", inStock: true, qty: "" },
+      { id: 127, name: "Éponges / Lavettes", unit: "Paquet", category: "hygiene", inStock: true, qty: "" }
+    ];
+
+    let currentCategory = "all";
+    let showOnlyRuptures = false;
+
+    function renderProducts() {
+      const list = document.getElementById("productList");
+      const search = document.getElementById("search").value.toLowerCase().trim();
+
+      let filtered = products.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const matchSearch = !search || p.name.toLowerCase().includes(search);
+        const matchRupture = !showOnlyRuptures || !p.inStock;
+        return matchCat && matchSearch && matchRupture;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty">Aucun produit trouvé</div>`;
+        updateStats();
+        updateOrderCount();
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => `
+        <div class="product-card ${p.inStock ? '' : 'out-of-stock'}" data-id="${p.id}">
+          <div class="product-top">
+            <div class="product-info">
+              <h3>${p.name}</h3>
+              <div class="unit">${p.unit}</div>
+            </div>
+            <div class="status-btns">
+              <button class="status-btn en-stock ${p.inStock ? '' : 'inactive'}" onclick="setStock(${p.id}, true)">
+                ✓ En Stock
+              </button>
+              <button class="status-btn rupture ${p.inStock ? '' : 'active'}" onclick="setStock(${p.id}, false)">
+                × Rupture
+              </button>
+            </div>
+          </div>
+          <div class="qty-row">
+            <label>Qté à commander :</label>
+            <input type="text" placeholder="ex: 2 sacs, 5L..." 
+                   value="${p.qty}" 
+                   oninput="updateQty(${p.id}, this.value)" />
+          </div>
+        </div>
+      `).join("");
+
+      updateStats();
+      updateOrderCount();
+    }
+
+    function setStock(id, inStock) {
+      const p = products.find(x => x.id === id);
+      if (p) {
+        p.inStock = inStock;
+        renderProducts();
+      }
+    }
+
+    function updateQty(id, value) {
+      const p = products.find(x => x.id === id);
+      if (p) {
+        p.qty = value;
+        updateOrderCount();
+      }
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderProducts();
+    }
+
+    function toggleRuptures() {
+      showOnlyRuptures = !showOnlyRuptures;
+      document.getElementById("btnRuptures").classList.toggle("active", showOnlyRuptures);
+      renderProducts();
+    }
+
+    function filterProducts() {
+      renderProducts();
+    }
+
+    function updateStats() {
+      const total = products.length;
+      const inStock = products.filter(p => p.inStock).length;
+      const ruptures = total - inStock;
+
+      document.getElementById("statProduits").textContent = total;
+      document.getElementById("statEnStock").textContent = inStock;
+      document.getElementById("statRuptures").textContent = ruptures;
+    }
+
+    function updateOrderCount() {
+      const count = products.filter(p => p.qty && p.qty.trim() !== "").length;
+      document.getElementById("orderCount").textContent = count;
+    }
+
+    function saveOrder() {
+      const toOrder = products.filter(p => p.qty && p.qty.trim() !== "");
+      if (toOrder.length === 0) {
+        showToast("Aucun produit à commander");
+        return;
+      }
+      showToast(`${toOrder.length} produit(s) enregistré(s) ✓`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    // Init
+    renderProducts();
+  </script>
+</body>
+</html>
